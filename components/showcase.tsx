@@ -1,3 +1,4 @@
+import Testimonials from './testimonials'
 import WordRevealSample from './word-reveal-sample'
 
 export default function Showcase() {
@@ -15,13 +16,13 @@ export default function Showcase() {
             {/* Left: copy + downloads */}
             <div>
               <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">
-                Inside Fans Contest
+                Customer story · Fans Contest
               </div>
               <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">
                 From a word board to the scoreboard
               </h2>
               <p className="text-lg text-slate-400 mb-8">
-                In Fans Contest, players join a Space, fill in a Word Reveal board and submit it. When the contest closes, they can see their score and group rank. Friends who accept a Buddy Board invitation can compare results from that same contest.
+                Fans Contest is an independent company that uses Qaragon to power contests in its app. Players join a Space, fill in a Word Reveal board and submit it. When the contest closes, they can see their score and group rank. Friends who accept a Buddy Board invitation can compare results from that same contest.
               </p>
 
               {/* App store badges */}
@@ -76,6 +77,7 @@ export default function Showcase() {
           </div>
         </div>
       </div>
+      <Testimonials />
     </section>
   )
 }

@@ -16,7 +16,7 @@ export default function Features04() {
           </svg>
         </div>
 
-        <div className="pt-16 pb-12 md:pt-32 md:pb-20">
+        <div className="pb-12 md:pb-20">
 
           {/* Section header */}
           <div className="max-w-3xl pb-12 md:pb-20">
@@ -38,7 +38,7 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M13 16c-.153 0-.306-.035-.447-.105l-3.851-1.926c-.231.02-.465.031-.702.031-4.411 0-8-3.14-8-7s3.589-7 8-7 8 3.14 8 7c0 1.723-.707 3.351-2 4.63V15a1.003 1.003 0 0 1-1 1Zm-4.108-4.054c.155 0 .308.036.447.105L12 13.382v-2.187c0-.288.125-.562.341-.752C13.411 9.506 14 8.284 14 7c0-2.757-2.691-5-6-5S2 4.243 2 7s2.691 5 6 5c.266 0 .526-.02.783-.048a1.01 1.01 0 0 1 .109-.006Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">Fan identities</h4>
+                    <h4 className="font-medium text-slate-50">Player identities</h4>
                   </div>
                   <p className="text-sm text-slate-400">Map an existing account to its own PlatformIdentity for entries, scores and standings.</p>
                 </div>
@@ -58,7 +58,7 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M7 14c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7ZM7 2C4.243 2 2 4.243 2 7s2.243 5 5 5 5-2.243 5-5-2.243-5-5-5ZM15.707 14.293 13.314 11.9a8.019 8.019 0 0 1-1.414 1.414l2.393 2.393a.997.997 0 0 0 1.414 0 .999.999 0 0 0 0-1.414Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">Acting for a fan</h4>
+                    <h4 className="font-medium text-slate-50">Acting for a player</h4>
                   </div>
                   <p className="text-sm text-slate-400">Your backend checks the user’s permission before sending their acting identity.</p>
                 </div>

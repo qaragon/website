@@ -20,10 +20,10 @@ Swiper.use([Navigation])
 const formats = [
   { title: 'Word Chain', copy: 'Coffee, ___, cake. Find the word that links its neighbours, then submit the completed chain for scoring.', icon: CarouselImg01, href: '/changelog#community-word-games', link: 'Explore word games' },
   { title: 'Word Reveal', copy: 'A few letters are given. Fill the gaps and put each answer in its place before submitting the board.', icon: CarouselImg02, href: '/#word-reveal', link: 'Try a sample board' },
-  { title: 'Fans Feud', copy: 'Two teams buzz in, guess answers and steal points. A host runs the showdown before the winning team faces a timed finale.', icon: CarouselImg03, href: '/changelog#hosted-games', link: 'Explore hosted games' },
+  { title: 'Fans Feud', copy: 'Two teams buzz in and steal answers. The host takes the winning team through a timed finale.', icon: CarouselImg03, href: '/changelog#hosted-games', link: 'Explore hosted games' },
   { title: 'Code Swap', copy: 'Players enroll, meet their assigned roommates and exchange codes. The first rooms to finish win together.', icon: CarouselImg05, href: '/changelog#cooperative-play', link: 'See how rooms work' },
-  { title: 'Moment', copy: 'Show fans a photo or a video clip, then ask a multiple-choice question about what they saw.', icon: CarouselImg04, href: '/changelog#media-quizzes', link: 'Explore media quizzes' },
-  { title: 'Predictions', copy: 'Invite fans to call the outcome before kickoff. A Daily edition can draw its match from upcoming sports Highlights.', icon: CarouselImg01, href: '/changelog#scheduled-contests', link: 'Explore daily predictions' },
+  { title: 'Moment', copy: 'Show players a photo or a video clip, then ask a multiple-choice question about what they saw.', icon: CarouselImg04, href: '/changelog#media-quizzes', link: 'Explore media quizzes' },
+  { title: 'Predictions', copy: 'Invite players to call the outcome before kickoff. A Daily edition can draw its match from upcoming sports Highlights.', icon: CarouselImg01, href: '/changelog#scheduled-contests', link: 'Explore daily predictions' },
 ]
 
 export default function TestimonialsCarousel() {
@@ -67,7 +67,7 @@ export default function TestimonialsCarousel() {
             <div>
               <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Contest formats</div>
             </div>
-            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">What will your fans play?</h2>
+            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Choose a format for your community</h2>
             <p className="text-lg text-slate-400">Give players a puzzle to solve on their own time, or bring a host and two teams together for a live game.</p>
           </div>
 
@@ -75,17 +75,17 @@ export default function TestimonialsCarousel() {
           {/* * Custom styles in src/css/additional-styles/theme.scss */}
           <div className="relative before:absolute before:inset-0 before:-translate-x-full before:z-20 before:bg-linear-to-l before:from-transparent before:to-slate-900 before:to-20% after:absolute after:inset-0 after:translate-x-full after:z-20 after:bg-linear-to-r after:from-transparent after:to-slate-900 after:to-20%">
             <div className="stellar-carousel swiper-container group">
-              <Highlighter className="swiper-wrapper w-fit" refresh={swiperInitialized}>
+              <Highlighter className="swiper-wrapper w-fit items-stretch" refresh={swiperInitialized}>
                 {formats.map(format => (
-                  <HighlighterItem key={format.title} className="swiper-slide h-auto group/slide">
-                    <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
+                  <HighlighterItem key={format.title} className="swiper-slide group/slide">
+                    <div className="relative flex flex-1 flex-col bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
                       {/* Particles animation */}
                       <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />
                       {/* Radial gradient */}
                       <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
                         <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
                       </div>
-                      <div className="flex flex-col p-6 h-full">
+                      <div className="flex flex-1 flex-col p-6">
                         <Image className="mb-3" src={format.icon} width={56} height={56} alt="" />
                         <div className="grow">
                           <h3 className="font-bold text-lg mb-1">{format.title}</h3>

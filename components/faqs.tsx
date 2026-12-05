@@ -3,7 +3,7 @@ import Accordion from './accordion'
 const faqs = [
   {
     q: 'How does my app connect to Qaragon?',
-    a: 'Your backend authenticates the fan and calls Qaragon with a tenant API key. For actions on behalf of a fan, it also sends their platform identity. Your app keeps its existing sign-in flow.',
+    a: 'Your backend authenticates the user and calls Qaragon with a tenant API key. For actions on behalf of a player, it also sends their platform identity. Your app keeps its existing sign-in flow.',
   },
   {
     q: 'Which contests can I schedule?',

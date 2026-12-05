@@ -28,7 +28,7 @@ export default function Cta() {
               <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Talk to us</div>
             </div>
             <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Questions? We'd love to hear from you.</h2>
-            <p className="text-lg text-slate-400 mb-8">Tell us about your fans, your contests, and your timeline — or just say hello. Reach us any time at:</p>
+            <p className="text-lg text-slate-400 mb-8">Tell us about your audience, your contests, and your timeline — or just say hello. Reach us any time at:</p>
             <div>
               <ContactEmail className="inline-flex text-xl md:text-2xl font-medium text-purple-300 hover:text-white transition duration-150 ease-in-out" />
             </div>

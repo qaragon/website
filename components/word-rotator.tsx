@@ -75,7 +75,7 @@ export default function WordRotator({ words, intervalMs = 2200, className = '' }
         aria-hidden="true"
       >
         <span
-          className="flex flex-col"
+          className="flex flex-none flex-col self-start"
           style={{
             transform: `translateY(-${clampedIndex * LINE}em)`,
             transition: animate ? `transform ${SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',

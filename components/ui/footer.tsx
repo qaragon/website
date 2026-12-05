@@ -17,7 +17,7 @@ export default function Footer() {
                 <div className="mb-4">
                   <Logo />
                 </div>
-                <div className="text-sm text-slate-400 max-w-sm">The contest platform brands integrate to run social contests for their fans.</div>
+                <div className="text-sm text-slate-400 max-w-sm">Daily contests and hosted games for apps, events and communities.</div>
                 <div className="mt-3 text-sm text-slate-400">
                   Contact us:{' '}
                   <ContactEmail className="text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" />
@@ -63,7 +63,7 @@ export default function Footer() {
             <h6 className="text-sm text-slate-50 font-medium mb-2">Showcase</h6>
             <ul className="text-sm space-y-2">
               <li>
-                <a className="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="/#showcase">Fans Contest</a>
+                <a className="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="/#showcase">Customer showcase</a>
               </li>
               <li>
                 <a className="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="/#word-reveal">Try Word Reveal</a>
