@@ -3,7 +3,7 @@ export const metadata = {
 }
 
 import Hero from '@/components/hero'
-import Stats from '@/components/stats'
+import DailyContests from '@/components/daily-contests'
 // Re-enable when we have real customer logos.
 // import Clients from '@/components/clients'
 import Showcase from '@/components/showcase'
@@ -22,12 +22,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Stats />
+      <DailyContests />
       {/* <Clients /> */}
-      <DeveloperTools />
       <TestimonialsCarousel />
       <Showcase />
       <Features02 />
+      <DeveloperTools />
       {/* <Features03 /> */}
       <Features04 />
       <Pricing />

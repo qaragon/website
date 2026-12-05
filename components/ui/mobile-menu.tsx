@@ -78,10 +78,10 @@ export default function MobileMenu() {
             <Link className="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="/#developers" onClick={() => setMobileNavOpen(false)}>Developers</Link>
           </li>
           <li>
-            <Link className="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="#">Pricing</Link>
+            <Link className="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="/pricing" onClick={() => setMobileNavOpen(false)}>Pricing</Link>
           </li>
           <li>
-            <Link className="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="#">Changelog</Link>
+            <Link className="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="/changelog" onClick={() => setMobileNavOpen(false)}>Changelog</Link>
           </li>
           <li>
             <Link className="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="/#contact" onClick={() => setMobileNavOpen(false)}>Contact</Link>

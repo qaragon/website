@@ -20,8 +20,8 @@ export default function Features04() {
 
           {/* Section header */}
           <div className="max-w-3xl pb-12 md:pb-20">
-            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Why brands trust us</h2>
-            <p className="text-lg text-slate-400">Three disciplines underpin everything we ship: how we hold your fans, how we deliver events, and how we keep your data yours.</p>
+            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">How Qaragon fits your stack</h2>
+            <p className="text-lg text-slate-400">Your app handles sign-in and reward delivery. Qaragon handles play and sends your backend the events it subscribes to.</p>
           </div>
 
           {/* Rows */}
@@ -38,9 +38,9 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M13 16c-.153 0-.306-.035-.447-.105l-3.851-1.926c-.231.02-.465.031-.702.031-4.411 0-8-3.14-8-7s3.589-7 8-7 8 3.14 8 7c0 1.723-.707 3.351-2 4.63V15a1.003 1.003 0 0 1-1 1Zm-4.108-4.054c.155 0 .308.036.447.105L12 13.382v-2.187c0-.288.125-.562.341-.752C13.411 9.506 14 8.284 14 7c0-2.757-2.691-5-6-5S2 4.243 2 7s2.691 5 6 5c.266 0 .526-.02.783-.048a1.01 1.01 0 0 1 .109-.006Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">PlatformIdentity</h4>
+                    <h4 className="font-medium text-slate-50">Fan identities</h4>
                   </div>
-                  <p className="text-sm text-slate-400">Lightweight fan records. Display name plus optional geo. We never store emails or phones.</p>
+                  <p className="text-sm text-slate-400">Map an existing account to its own PlatformIdentity for entries, scores and standings.</p>
                 </div>
                 {/* Feature */}
                 <div>
@@ -50,7 +50,7 @@ export default function Features04() {
                     </svg>
                     <h4 className="font-medium text-slate-50">Tenant API keys</h4>
                   </div>
-                  <p className="text-sm text-slate-400">fcn_* keys with rotation, scoping, and per-key audit. Issue and revoke without downtime.</p>
+                  <p className="text-sm text-slate-400">Keep your tenant key on your backend to authenticate server-to-server calls.</p>
                 </div>
                 {/* Feature */}
                 <div>
@@ -58,9 +58,9 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M7 14c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7ZM7 2C4.243 2 2 4.243 2 7s2.243 5 5 5 5-2.243 5-5-2.243-5-5-5ZM15.707 14.293 13.314 11.9a8.019 8.019 0 0 1-1.414 1.414l2.393 2.393a.997.997 0 0 0 1.414 0 .999.999 0 0 0 0-1.414Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">Tenant-scoped reads</h4>
+                    <h4 className="font-medium text-slate-50">Acting for a fan</h4>
                   </div>
-                  <p className="text-sm text-slate-400">Every query carries tenant_id. Cross-tenant leaks are impossible at the row level.</p>
+                  <p className="text-sm text-slate-400">Your backend checks the user’s permission before sending their acting identity.</p>
                 </div>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function Features04() {
                     </svg>
                     <h4 className="font-medium text-slate-50">Signed webhooks</h4>
                   </div>
-                  <p className="text-sm text-slate-400">HMAC-SHA256 signatures per event, per tenant secret. Verify before you trust.</p>
+                  <p className="text-sm text-slate-400">Verify the timestamp and HMAC-SHA256 signature with the subscription signing secret.</p>
                 </div>
                 {/* Feature */}
                 <div>
@@ -88,7 +88,7 @@ export default function Features04() {
                     </svg>
                     <h4 className="font-medium text-slate-50">Idempotency keys</h4>
                   </div>
-                  <p className="text-sm text-slate-400">Send the same event twice; the second is a no-op. Safe to retry, always.</p>
+                  <p className="text-sm text-slate-400">Reuse a stable key when retrying an operation that supports idempotency.</p>
                 </div>
                 {/* Feature */}
                 <div>
@@ -96,9 +96,9 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M14 0H2c-.6 0-1 .4-1 1v14c0 .6.4 1 1 1h8l5-5V1c0-.6-.4-1-1-1ZM3 2h10v8H9v4H3V2Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">Dead-letter on failure</h4>
+                    <h4 className="font-medium text-slate-50">Delivery IDs</h4>
                   </div>
-                  <p className="text-sm text-slate-400">After max attempts, events land in a queue you can replay, inspect, or audit.</p>
+                  <p className="text-sm text-slate-400">Use the delivery identifier to recognise retries before processing an event again.</p>
                 </div>
               </div>
             </div>
@@ -114,9 +114,9 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M15.5 11H13a5.022 5.022 0 0 1-3.453-1.4l-1.2 1.607A7.065 7.065 0 0 0 12 12.92v1.586a.5.5 0 0 0 .853.349l3-3A.5.5 0 0 0 15.5 11ZM1 5a5.022 5.022 0 0 1 3.453 1.4l1.205-1.61A7.028 7.028 0 0 0 1 3a1 1 0 1 0 0 2ZM13 5h2.5a.5.5 0 0 0 .354-.853l-3-3A.5.5 0 0 0 12 1.5v1.58a7.032 7.032 0 0 0-4.6 2.72L5 9a5.025 5.025 0 0 1-4 2 1 1 0 0 0 0 2 7.034 7.034 0 0 0 5.6-2.8L9 7a5.025 5.025 0 0 1 4-2Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">Audit log</h4>
+                    <h4 className="font-medium text-slate-50">Contest reminders</h4>
                   </div>
-                  <p className="text-sm text-slate-400">Every tenant-bound action timestamped, scoped, and queryable. No mysteries.</p>
+                  <p className="text-sm text-slate-400">Subscribe to reminders before a contest starts or a prediction deadline arrives.</p>
                 </div>
                 {/* Feature */}
                 <div>
@@ -124,9 +124,9 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M14 14H2a1 1 0 0 0 0 2h12a1 1 0 0 0 0-2ZM7.293 11.707a1 1 0 0 0 1.414 0l5-5a1 1 0 1 0-1.414-1.414L9 8.586V1a1 1 0 1 0-2 0v7.586L3.707 5.293a1 1 0 0 0-1.414 1.414l5 5Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">OpenTelemetry traces</h4>
+                    <h4 className="font-medium text-slate-50">Completion events</h4>
                   </div>
-                  <p className="text-sm text-slate-400">Distributed traces from API call to webhook delivery. Exportable to your stack.</p>
+                  <p className="text-sm text-slate-400">Listen for contest.completed or game.completed to start your post-game workflow.</p>
                 </div>
                 {/* Feature */}
                 <div>
@@ -134,9 +134,9 @@ export default function Features04() {
                     <svg className="shrink-0 fill-slate-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
                       <path d="M14.6.085 8 2.885 1.4.085c-.5-.2-1.4-.1-1.4.9v11c0 .4.2.8.6.9l7 3c.3.1.5.1.8 0l7-3c.4-.2.6-.5.6-.9v-11c0-1-.9-1.1-1.4-.9ZM2 2.485l5 2.1v8.8l-5-2.1v-8.8Zm12 8.8-5 2.1v-8.7l5-2.1v8.7Z" />
                     </svg>
-                    <h4 className="font-medium text-slate-50">Per-tenant isolation</h4>
+                    <h4 className="font-medium text-slate-50">Reward recipients</h4>
                   </div>
-                  <p className="text-sm text-slate-400">Strict tenant boundaries. No shared schemas, no shared queries, no surprise leaks.</p>
+                  <p className="text-sm text-slate-400">Read earned rewards from participation results to arrange fulfillment.</p>
                 </div>
               </div>
             </div>

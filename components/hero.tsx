@@ -23,7 +23,7 @@ export default function Hero() {
 
           {/* Hero content */}
           <div className="max-w-3xl mx-auto text-center">
-            <div className="mb-20" data-aos="fade-down">
+            <div className="mb-10" data-aos="fade-down">
               <div className="inline-flex relative before:absolute before:inset-0 before:bg-purple-500 before:blur-2xl before:opacity-40 before:rounded-full">
                 <a className="relative inline-flex items-center gap-3 pl-4 pr-6 py-2.5 rounded-full text-base font-medium text-slate-100 hover:text-white transition duration-150 ease-in-out group border border-transparent shadow-xl shadow-purple-500/30 [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,linear-gradient(var(--color-purple-400),var(--color-purple-300)_50%,var(--color-purple-500)_100%)_border-box]" href="#showcase">
                   <Image src={FansContestLogo} width={32} height={32} alt="Fans Contest" className="rounded-lg" priority />
@@ -32,14 +32,14 @@ export default function Hero() {
                 </a>
               </div>
             </div>
-            <h1 className="h1 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-10" data-aos="fade-down">Social contests in <span className="bg-clip-text text-transparent bg-linear-to-r from-purple-400 via-purple-300 to-purple-500">YOUR</span>{' '}
+            <h1 className="h1 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-10" data-aos="fade-down">Daily contests and live game shows in <span className="bg-clip-text text-transparent bg-linear-to-r from-purple-400 via-purple-300 to-purple-500">your</span>{' '}
               <WordRotator
                 words={['app', 'shop', 'event', 'community']}
                 className="bg-clip-text text-transparent bg-linear-to-r from-purple-400 via-purple-300 to-purple-500"
               />
             </h1>
-            <p className="text-lg text-slate-300 mb-3" data-aos="fade-down" data-aos-delay="200">We provide the infrastructure for brands to host contests directly inside their apps.</p>
-            <p className="text-lg text-slate-300 mb-8" data-aos="fade-down" data-aos-delay="300">We handle contests, channels, scoring, leaderboards, and real-time participation while you keep your users, authentication and data.</p>
+            <p className="text-lg text-slate-300 mb-3" data-aos="fade-down" data-aos-delay="200">Give fans a word board to solve over breakfast or a team to cheer on at game night.</p>
+            <p className="text-lg text-slate-300 mb-8" data-aos="fade-down" data-aos-delay="300">Qaragon runs the rounds, scores and standings inside your product. Your fans use the accounts they already have.</p>
             <div className="max-w-xs mx-auto sm:max-w-none sm:inline-flex sm:items-center sm:justify-center gap-3 space-y-4 sm:space-y-0" data-aos="fade-down" data-aos-delay="400">
               <div>
                 <a className="btn text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group" href="#contact">

@@ -2,28 +2,24 @@ import Accordion from './accordion'
 
 const faqs = [
   {
-    q: 'How do I authenticate API requests?',
-    a: 'Every request needs a tenant API key in the Authorization header — keys look like fcn_<env>_<prefix><secret>. The platform verifies the key, resolves your tenant, and applies tenant scoping on every query. Fan authentication stays on your side — your fans never log into us.',
+    q: 'How does my app connect to Qaragon?',
+    a: 'Your backend authenticates the fan and calls Qaragon with a tenant API key. For actions on behalf of a fan, it also sends their platform identity. Your app keeps its existing sign-in flow.',
   },
   {
-    q: 'How do you sign webhooks?',
-    a: 'Every webhook is signed with HMAC-SHA256 using a per-tenant secret. The signature ships in an X-FC-Signature header — verify before you trust. Replay attacks are blocked by per-event idempotency keys.',
+    q: 'Which contests can I schedule?',
+    a: 'Choose Quiz, Prediction, Word Chain or Word Reveal for a Space. On each selected day, Qaragon checks for an existing contest and prepares an edition if the selected format has suitable content.',
   },
   {
-    q: 'Do you store any personal information about my fans?',
-    a: 'No emails, no phone numbers, no real names, no payment details. The platform stores a PlatformIdentity per fan — your tenant_user_id plus optional display name and country. Everything else lives in your database.',
+    q: 'Who sends rewards to winners?',
+    a: 'Your team fulfills the rewards. Qaragon records who earned the main reward and, for formats that support them, any bonuses attached to finishing positions within a group.',
   },
   {
-    q: 'What happens if a webhook delivery fails?',
-    a: 'Retries with exponential backoff for up to 24 hours. After max attempts, the event lands in a dead-letter queue you can inspect, replay, or audit. You will never silently lose an event.',
+    q: 'How do I verify a webhook?',
+    a: 'Use your subscription signing secret to verify the timestamp and HMAC-SHA256 signature in X-FC-Signature against the raw request body. The Go and TypeScript SDKs include verification helpers.',
   },
   {
-    q: 'Can I migrate users from my existing system?',
-    a: 'Yes. Send your existing user IDs as tenant_user_id when creating PlatformIdentities and we mint platform UUIDs you can store alongside. Migration is one bulk API call — no exports, no schema mapping.',
-  },
-  {
-    q: 'How long does integration take?',
-    a: 'A weekend for a proof of concept; a sprint for production. The integration surface is one API plus your webhook endpoints — most of the work is in your own code (mapping our PI UUID to your user id, writing webhook handlers, dispatching notifications and rewards your way).',
+    q: 'How should I handle retries?',
+    a: 'Check the operation in the API reference and reuse the same idempotency key for supported requests. On your webhook receiver, use the stable delivery identifier to avoid processing a retry twice.',
   },
 ]
 
