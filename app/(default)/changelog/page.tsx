@@ -4,8 +4,6 @@ export const metadata = {
 }
 
 import { getUpdatePosts } from '@/components/mdx/utils'
-import Image from 'next/image'
-import Illustration from '@/public/images/page-illustration.svg'
 import PostItem from './post-item'
 import Cta from '@/components/cta'
 
@@ -20,51 +18,16 @@ export default function Changelog() {
   return (
     <>
 
-      {/* Content */}
-      <section className="relative">
-
-        {/* Radial gradient */}
-        <div className="absolute flex items-center justify-center top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-[800px] aspect-square" aria-hidden="true">
-          <div className="absolute inset-0 translate-z-0 bg-purple-500 rounded-full blur-[120px] opacity-30"></div>
-          <div className="absolute w-64 h-64 translate-z-0 bg-purple-400 rounded-full blur-[80px] opacity-70"></div>
+      <section className="frame section">
+        <header className="section-intro">
+          <div className="eyebrow">Changelog</div>
+          <h1 className="h1 mb-4">What’s new</h1>
+          <p>New contests, game formats and tools for your community.</p>
+        </header>
+        <div className="max-w-5xl">
+          {allUpdates.map(post => <PostItem key={post.slug} {...post} />)}
         </div>
-
-        {/* Particles animation */}
-        <div className="absolute inset-0 h-96 -z-10" aria-hidden="true">
-          <canvas data-particle-animation data-particle-quantity="15"></canvas>
-        </div>
-
-        {/* Illustration */}
-        <div className="md:block absolute left-1/2 -translate-x-1/2 -mt-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-          <Image src={Illustration} className="max-w-none" width={1440} height={427} alt="Page Illustration" />
-        </div>
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="pt-32 pb-12 md:pt-40 md:pb-20">
-
-            {/* Page header */}
-            <div className="text-center pb-12 md:pb-20">
-              <h1 className="h1 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">What's New</h1>
-              <div className="max-w-3xl mx-auto">
-                <p className="text-lg text-slate-400">New contests, game formats and tools for your community.</p>
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="max-w-3xl mx-auto">
-              <div className="relative">
-                <div className="absolute h-full top-4 left-[2px] w-0.5 bg-slate-800 [mask-image:linear-gradient(0deg,transparent,var(--color-white)_150px,var(--color-white))] -z-10 overflow-hidden after:absolute after:h-4 after:top-0 after:-translate-y-full after:left-0 after:w-0.5 after:bg-[linear-gradient(180deg,transparent,--theme(--color-purple-500/.65)_25%,--theme(--color-purple-200)_50%,--theme(--color-purple-500/.65)_75%,transparent)] after:animate-shine" aria-hidden="true"></div>
-                {allUpdates.map((post) => (
-                  <PostItem key={post.slug} {...post} />
-                ))}
-              </div>
-            </div>
-
-          </div>
-        </div>
-
       </section>
-
       <Cta />
     </>
   )

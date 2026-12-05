@@ -1,38 +1,12 @@
-'use client'
-
-import { useEffect } from 'react'
-
-import AOS from 'aos'
-import 'aos/dist/aos.css'
-
 import Header from '@/components/ui/header'
 import Footer from '@/components/ui/footer'
 
-export default function DefaultLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {  
-
-  useEffect(() => {
-    AOS.init({
-      once: true,
-      disable: 'phone',
-      duration: 1000,
-      easing: 'ease-out-cubic',
-    })
-  })
-
+export default function DefaultLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
       <Header />
-      
-      <main className="grow">
-
-        {children}
-
-      </main>
-
+      <main id="main">{children}</main>
       <Footer />
     </>
   )
