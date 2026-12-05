@@ -1,3 +1,4 @@
+import Testimonials from './testimonials'
 import WordRevealSample from './word-reveal-sample'
 
 export default function Showcase() {
@@ -76,6 +77,7 @@ export default function Showcase() {
           </div>
         </div>
       </div>
+      <Testimonials />
     </section>
   )
 }

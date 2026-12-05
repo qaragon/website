@@ -28,7 +28,7 @@ export default function PricingSection() {
             <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Pricing</div>
             <h1 className="h1 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Pricing scales with your contests</h1>
             <div className="max-w-3xl mx-auto">
-              <p className="text-lg text-slate-400">We're in private beta with custom pricing for each integration. Tell us about your fans, your contests, and your timeline — we'll write the right deal.</p>
+              <p className="text-lg text-slate-400">We're in private beta with custom pricing for each integration. Tell us about your audience, your contests, and your timeline — we'll write the right deal.</p>
             </div>
           </div>
 
@@ -38,7 +38,7 @@ export default function PricingSection() {
               <div className="grid sm:grid-cols-3 gap-8 mb-10">
                 <div>
                   <div className="text-xs uppercase tracking-wider text-purple-400 mb-2">What we ask</div>
-                  <div className="text-slate-100">Your monthly volume of contests, fans, and webhook events.</div>
+                  <div className="text-slate-100">Your monthly volume of contests, participants, and webhook events.</div>
                 </div>
                 <div>
                   <div className="text-xs uppercase tracking-wider text-purple-400 mb-2">What we offer</div>

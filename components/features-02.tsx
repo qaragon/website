@@ -98,8 +98,8 @@ export default function Features02() {
                       {/* Text */}
                       <div className="md:max-w-[480px] shrink-0 order-1 md:order-none p-6 pt-0 md:p-8">
                         <div>
-                          <h3 className="inline-flex text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-1">Choose what fans discover</h3>
-                          <p className="text-slate-400">Feature selected contests in the order you want fans to find them. Each Space keeps its own entry rules.</p>
+                          <h3 className="inline-flex text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-1">Choose what players discover</h3>
+                          <p className="text-slate-400">Feature selected contests in the order you want members to find them. Each Space keeps its own entry rules.</p>
                         </div>
                       </div>
                       {/* Image */}
@@ -187,7 +187,7 @@ export default function Features02() {
                 </svg>
                 <h4 className="font-medium text-slate-50">Creative contests</h4>
               </div>
-              <p className="text-sm text-slate-400">Invite fans to enter work for a jury to score, from photos to performances.</p>
+              <p className="text-sm text-slate-400">Invite members to enter work for a jury to score, from photos to performances.</p>
             </div>
             {/* Feature */}
             <div>

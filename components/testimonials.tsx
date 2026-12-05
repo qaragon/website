@@ -78,7 +78,7 @@ export default function Testimonials() {
   }, [])
 
   return (
-    <section>
+    <div>
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="relative pb-12 md:pb-20">
 
@@ -161,6 +161,6 @@ export default function Testimonials() {
 
         </div>
       </div>
-    </section>
+    </div>
   )
 }

@@ -10,7 +10,7 @@ const inter = Inter({
 
 export const metadata = {
   title: {
-    default: 'Qaragon — the contest platform for your fans',
+    default: 'Qaragon — the contest platform for your community',
     template: '%s · Qaragon',
   },
   description: 'Bring daily word games, live team shows and tournaments to your app. Qaragon handles schedules, scoring and standings through one tenant API.',
