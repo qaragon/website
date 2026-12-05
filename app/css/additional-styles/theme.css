@@ -389,25 +389,6 @@ footer {
   height: 44px;
   font-size: 1.25rem;
 }
-.review {
-  padding-block: 2rem;
-  margin-top: 2rem;
-  border-top: 1px solid var(--rule);
-}
-.review blockquote {
-  max-width: 55ch;
-  font-size: clamp(1.25rem, 2.1vw, 2rem);
-  letter-spacing: -0.025em;
-  line-height: 1.4;
-}
-.review button {
-  padding: 0.6rem 0;
-}
-.review button[aria-pressed='true'] {
-  color: var(--bronze);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .release {
   display: grid;
   grid-template-columns: minmax(8rem, 1fr) 4fr;
@@ -600,12 +581,6 @@ footer {
 }
 .format:nth-child(3n) .format-preview {
   background: linear-gradient(105deg, #e5d7c8, #f1e7db);
-}
-#word-reveal {
-  box-shadow:
-    0 1px 2px #13273914,
-    0 16px 38px -25px #13273966;
-  border-top: 3px solid #b59875;
 }
 .spaces-section {
   display: grid;

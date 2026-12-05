@@ -17,8 +17,8 @@ const formats = [
     title: 'Word Reveal',
     sample: 'M · · D · ·',
     copy: 'A few letters are given. Fill the gaps and put each answer in its place before submitting the board.',
-    href: '/#word-reveal',
-    link: 'Try a sample board',
+    href: '/changelog#community-word-games',
+    link: 'Read about Word Reveal',
   },
   {
     title: 'Fans Feud',

@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
 
           {/* Product */}
-          <div className="sm:col-span-6 md:col-span-3 lg:col-span-2">
+          <div className="sm:col-span-6 lg:col-span-3">
             <h6 className="text-sm text-ink font-medium mb-2">Product</h6>
             <ul className="text-sm space-y-2">
               <li>
@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
 
           {/* Resources */}
-          <div className="sm:col-span-6 md:col-span-3 lg:col-span-2">
+          <div className="sm:col-span-6 lg:col-span-3">
             <h6 className="text-sm text-ink font-medium mb-2">Resources</h6>
             <ul className="text-sm space-y-2">
               <li>
@@ -54,19 +54,6 @@ export default function Footer() {
               </li>
               <li>
                 <a className="text-muted hover:text-bronze transition duration-150 ease-in-out" href="/#developers">Developer tools</a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Showcase */}
-          <div className="sm:col-span-6 md:col-span-3 lg:col-span-2">
-            <h6 className="text-sm text-ink font-medium mb-2">Showcase</h6>
-            <ul className="text-sm space-y-2">
-              <li>
-                <a className="text-muted hover:text-bronze transition duration-150 ease-in-out" href="/#showcase">Customer showcase</a>
-              </li>
-              <li>
-                <a className="text-muted hover:text-bronze transition duration-150 ease-in-out" href="/#word-reveal">Try Word Reveal</a>
               </li>
             </ul>
           </div>
