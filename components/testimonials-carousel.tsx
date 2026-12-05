@@ -8,36 +8,42 @@ import 'swiper/swiper.min.css'
 const formats = [
   {
     title: 'Word Chain',
+    sample: 'Rain → ___ → Tie',
     copy: 'Coffee, ___, cake. Find the word that links its neighbours, then submit the completed chain for scoring.',
     href: '/changelog#community-word-games',
     link: 'Explore word games',
   },
   {
     title: 'Word Reveal',
+    sample: 'M · · D · ·',
     copy: 'A few letters are given. Fill the gaps and put each answer in its place before submitting the board.',
     href: '/#word-reveal',
     link: 'Try a sample board',
   },
   {
     title: 'Fans Feud',
+    sample: 'Buzz in → Steal',
     copy: 'Two teams buzz in and steal answers. The host takes the winning team through a timed finale.',
     href: '/changelog#hosted-games',
     link: 'Explore hosted games',
   },
   {
     title: 'Code Swap',
+    sample: 'Player A ⇄ Player B',
     copy: 'Players enroll, meet their assigned roommates and exchange codes. The first rooms to finish win together.',
     href: '/changelog#cooperative-play',
     link: 'See how rooms work',
   },
   {
     title: 'Moment',
+    sample: 'Watch → Answer',
     copy: 'Show players a photo or a video clip, then ask a multiple-choice question about what they saw.',
     href: '/changelog#media-quizzes',
     link: 'Explore media quizzes',
   },
   {
     title: 'Predictions',
+    sample: 'Home / Draw / Away',
     copy: 'Invite players to call the outcome before kickoff. A Daily edition can draw its match from upcoming sports Highlights.',
     href: '/changelog#scheduled-contests',
     link: 'Explore daily predictions',
@@ -73,6 +79,9 @@ export default function TestimonialsCarousel() {
         <div className="swiper-wrapper">
           {formats.map((format) => (
             <article key={format.title} className="swiper-slide format">
+              <div className="format-preview" aria-hidden="true">
+                {format.sample}
+              </div>
               <h3>{format.title}</h3>
               <p>{format.copy}</p>
               <Link className="text-link" href={format.href}>

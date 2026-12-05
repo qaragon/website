@@ -55,26 +55,45 @@ const responsibilities = [
 export default function Features04() {
   return (
     <section className="frame section stack-section">
-      <header className="section-intro">
-        <h2 className="section-title">How Qaragon fits your stack</h2>
-        <p>
-          Your app handles sign-in and reward delivery. Qaragon handles play and sends your backend the
-          events it subscribes to.
-        </p>
-      </header>
-      {responsibilities.map(({ group, items }) => (
-        <div className="mt-8" key={group}>
-          <h3 className="eyebrow">{group}</h3>
-          <div className="details-grid">
-            {items.map(({ title, copy }) => (
-              <article key={title}>
-                <h4 className="font-bold mb-2">{title}</h4>
-                <p>{copy}</p>
-              </article>
-            ))}
+      <div className="stack-intro split">
+        <header className="section-intro">
+          <h2 className="section-title">How Qaragon fits your stack</h2>
+          <p>
+            Your app handles sign-in and reward delivery. Qaragon runs the contests and sends your backend
+            the events it subscribes to.
+          </p>
+        </header>
+        <figure
+          className="integration-flow"
+          aria-label="Your backend sends authenticated API calls to Qaragon. Qaragon returns signed webhook events to your backend."
+        >
+          <div aria-hidden="true">Your backend</div>
+          <div className="flow-exchange" aria-hidden="true">
+            <span>
+              Tenant API calls <b>→</b>
+            </span>
+            <span>
+              <b>←</b> Signed webhooks
+            </span>
           </div>
-        </div>
-      ))}
+          <div aria-hidden="true">Qaragon</div>
+        </figure>
+      </div>
+      <div className="stack-groups">
+        {responsibilities.map(({ group, items }) => (
+          <section key={group}>
+            <h3>{group}</h3>
+            <dl>
+              {items.map(({ title, copy }) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{copy}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
     </section>
   )
 }
