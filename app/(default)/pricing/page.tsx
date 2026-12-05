@@ -3,14 +3,14 @@ export const metadata = {
   description: 'Plans for brands running social contests on Qaragon.',
 }
 
-import PricingSection from './pricing-section'
+import PricingSection from '../pricing-section'
 import Faqs from '@/components/faqs'
 import Cta from '@/components/cta'
 
 export default function Pricing() {
   return (
     <>
-      <PricingSection />
+      <PricingSection standalone />
       <Faqs />
       <Cta />
     </>

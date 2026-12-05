@@ -1,124 +1,94 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import Image from 'next/image'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import Particles from './particles'
-import Highlighter, { HighlighterItem } from './highlighter'
-
-import CarouselImg01 from '@/public/images/carousel-icon-01.svg'
-import CarouselImg02 from '@/public/images/carousel-icon-02.svg'
-import CarouselImg03 from '@/public/images/carousel-icon-03.svg'
-import CarouselImg04 from '@/public/images/carousel-icon-04.svg'
-import CarouselImg05 from '@/public/images/carousel-icon-05.svg'
-
-// Import Swiper
-import Swiper, { Navigation } from 'swiper'
+import Swiper, { A11y, Navigation } from 'swiper'
 import 'swiper/swiper.min.css'
-Swiper.use([Navigation])
 
 const formats = [
-  { title: 'Word Chain', copy: 'Coffee, ___, cake. Find the word that links its neighbours, then submit the completed chain for scoring.', icon: CarouselImg01, href: '/changelog#community-word-games', link: 'Explore word games' },
-  { title: 'Word Reveal', copy: 'A few letters are given. Fill the gaps and put each answer in its place before submitting the board.', icon: CarouselImg02, href: '/#word-reveal', link: 'Try a sample board' },
-  { title: 'Fans Feud', copy: 'Two teams buzz in and steal answers. The host takes the winning team through a timed finale.', icon: CarouselImg03, href: '/changelog#hosted-games', link: 'Explore hosted games' },
-  { title: 'Code Swap', copy: 'Players enroll, meet their assigned roommates and exchange codes. The first rooms to finish win together.', icon: CarouselImg05, href: '/changelog#cooperative-play', link: 'See how rooms work' },
-  { title: 'Moment', copy: 'Show players a photo or a video clip, then ask a multiple-choice question about what they saw.', icon: CarouselImg04, href: '/changelog#media-quizzes', link: 'Explore media quizzes' },
-  { title: 'Predictions', copy: 'Invite players to call the outcome before kickoff. A Daily edition can draw its match from upcoming sports Highlights.', icon: CarouselImg01, href: '/changelog#scheduled-contests', link: 'Explore daily predictions' },
+  {
+    title: 'Word Chain',
+    copy: 'Coffee, ___, cake. Find the word that links its neighbours, then submit the completed chain for scoring.',
+    href: '/changelog#community-word-games',
+    link: 'Explore word games',
+  },
+  {
+    title: 'Word Reveal',
+    copy: 'A few letters are given. Fill the gaps and put each answer in its place before submitting the board.',
+    href: '/#word-reveal',
+    link: 'Try a sample board',
+  },
+  {
+    title: 'Fans Feud',
+    copy: 'Two teams buzz in and steal answers. The host takes the winning team through a timed finale.',
+    href: '/changelog#hosted-games',
+    link: 'Explore hosted games',
+  },
+  {
+    title: 'Code Swap',
+    copy: 'Players enroll, meet their assigned roommates and exchange codes. The first rooms to finish win together.',
+    href: '/changelog#cooperative-play',
+    link: 'See how rooms work',
+  },
+  {
+    title: 'Moment',
+    copy: 'Show players a photo or a video clip, then ask a multiple-choice question about what they saw.',
+    href: '/changelog#media-quizzes',
+    link: 'Explore media quizzes',
+  },
+  {
+    title: 'Predictions',
+    copy: 'Invite players to call the outcome before kickoff. A Daily edition can draw its match from upcoming sports Highlights.',
+    href: '/changelog#scheduled-contests',
+    link: 'Explore daily predictions',
+  },
 ]
 
 export default function TestimonialsCarousel() {
-
-  const [swiperInitialized, setSwiperInitialized] = useState<boolean>(false)
-
+  const carousel = useRef<HTMLDivElement>(null)
+  const previous = useRef<HTMLButtonElement>(null)
+  const next = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    const carousel = new Swiper('.stellar-carousel', {
-      breakpoints: {
-        320: {
-          slidesPerView: 1
-        },
-        640: {
-          slidesPerView: 2
-        },
-        1024: {
-          slidesPerView: 3
-        }
-      },
-      grabCursor: true,
-      loop: false,
-      centeredSlides: false,
-      initialSlide: 0,
-      spaceBetween: 24,
-      navigation: {
-        nextEl: '.carousel-next',
-        prevEl: '.carousel-prev',
-      },
+    if (!carousel.current || !previous.current || !next.current) return
+    const swiper = new Swiper(carousel.current, {
+      modules: [Navigation, A11y],
+      slidesPerView: 1,
+      breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+      spaceBetween: 32,
+      navigation: { prevEl: previous.current, nextEl: next.current },
     })
-    setSwiperInitialized(true)
-    return () => carousel.destroy(true, true)
+    return () => swiper.destroy(true, true)
   }, [])
-
   return (
-    <section>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="pt-12 md:pt-20">
-
-          {/* Section header */}
-          <div className="max-w-3xl mx-auto text-center pb-12 md:pb-20">
-            <div>
-              <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Contest formats</div>
-            </div>
-            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Choose a format for your community</h2>
-            <p className="text-lg text-slate-400">Give players a puzzle to solve on their own time, or bring a host and two teams together for a live game.</p>
-          </div>
-
-          {/* Carousel built with Swiper.js [https://swiperjs.com/] */}
-          {/* * Custom styles in src/css/additional-styles/theme.scss */}
-          <div className="relative before:absolute before:inset-0 before:-translate-x-full before:z-20 before:bg-linear-to-l before:from-transparent before:to-slate-900 before:to-20% after:absolute after:inset-0 after:translate-x-full after:z-20 after:bg-linear-to-r after:from-transparent after:to-slate-900 after:to-20%">
-            <div className="stellar-carousel swiper-container group">
-              <Highlighter className="swiper-wrapper w-fit items-stretch" refresh={swiperInitialized}>
-                {formats.map(format => (
-                  <HighlighterItem key={format.title} className="swiper-slide group/slide">
-                    <div className="relative flex flex-1 flex-col bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                      {/* Particles animation */}
-                      <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />
-                      {/* Radial gradient */}
-                      <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                        <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
-                      </div>
-                      <div className="flex flex-1 flex-col p-6">
-                        <Image className="mb-3" src={format.icon} width={56} height={56} alt="" />
-                        <div className="grow">
-                          <h3 className="font-bold text-lg mb-1">{format.title}</h3>
-                          <div className="text-slate-400 mb-3">{format.copy}</div>
-                        </div>
-                        <div className="text-right">
-                          <Link className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href={format.href}>{format.link} <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></Link>
-                        </div>
-                      </div>
-                    </div>
-                  </HighlighterItem>
-                ))}
-              </Highlighter>
-            </div>
-          </div>
-
-          {/* Arrows */}
-          <div className="flex mt-8 justify-end">
-            <button className="carousel-prev relative z-20 w-12 h-12 flex items-center justify-center group">
-              <span className="sr-only">Previous</span>
-              <svg className="w-4 h-4 fill-slate-500 group-hover:fill-purple-500 transition duration-150 ease-in-out" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6.7 14.7l1.4-1.4L3.8 9H16V7H3.8l4.3-4.3-1.4-1.4L0 8z" />
-              </svg>
-            </button>
-            <button className="carousel-next relative z-20 w-12 h-12 flex items-center justify-center group">
-              <span className="sr-only">Next</span>
-              <svg className="w-4 h-4 fill-slate-500 group-hover:fill-purple-500 transition duration-150 ease-in-out" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9.3 14.7l-1.4-1.4L12.2 9H0V7h12.2L7.9 2.7l1.4-1.4L16 8z" />
-              </svg>
-            </button>
-          </div>
-
+    <section className="frame section">
+      <header className="section-intro">
+        <div className="eyebrow">Contest formats</div>
+        <h2 className="section-title">Choose a format for your community</h2>
+        <p>
+          Give players a puzzle to solve on their own time, or bring a host and two teams together for a
+          live game.
+        </p>
+      </header>
+      <div className="stellar-carousel" ref={carousel}>
+        <div className="swiper-wrapper">
+          {formats.map((format) => (
+            <article key={format.title} className="swiper-slide format">
+              <h3>{format.title}</h3>
+              <p>{format.copy}</p>
+              <Link className="text-link" href={format.href}>
+                {format.link} →
+              </Link>
+            </article>
+          ))}
         </div>
+      </div>
+      <div className="carousel-controls">
+        <button ref={previous} type="button" aria-label="Previous formats">
+          ←
+        </button>
+        <button ref={next} type="button" aria-label="Next formats">
+          →
+        </button>
       </div>
     </section>
   )

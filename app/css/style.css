@@ -129,3 +129,12 @@
 @utility rtl {
   direction: rtl;
 }
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-bronze: var(--bronze);
+  --color-rule: var(--rule);
+  --color-stone: var(--stone);
+}
