@@ -1,6 +1,4 @@
-import Image from 'next/image'
-import AppImg1 from '@/public/images/app-1.png'
-import AppImg2 from '@/public/images/app-2.png'
+import WordRevealSample from './word-reveal-sample'
 
 export default function Showcase() {
   return (
@@ -17,13 +15,13 @@ export default function Showcase() {
             {/* Left: copy + downloads */}
             <div>
               <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">
-                Featured customer
+                Inside Fans Contest
               </div>
               <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">
-                Fans Contest runs every contest on Qaragon.
+                From a word board to the scoreboard
               </h2>
               <p className="text-lg text-slate-400 mb-8">
-                Live prediction games, quizzes, and tournaments for sports fans across iOS and Android — built end-to-end on the Qaragon API.
+                In Fans Contest, players join a Space, fill in a Word Reveal board and submit it. When the contest closes, they can see their score and group rank. Friends who accept a Buddy Board invitation can compare results from that same contest.
               </p>
 
               {/* App store badges */}
@@ -73,21 +71,7 @@ export default function Showcase() {
               </a>
             </div>
 
-            {/* Right: overlapping phone screenshots */}
-            <div className="flex items-center justify-center -space-x-8 md:-space-x-12">
-              <Image
-                src={AppImg1}
-                alt="Fans Contest home feed showing quiz and prediction contests"
-                className="w-1/2 max-w-[220px] md:max-w-[260px] h-auto rounded-3xl shadow-2xl -rotate-6"
-                priority
-              />
-              <Image
-                src={AppImg2}
-                alt="Fans Contest events list of upcoming sports matches"
-                className="w-1/2 max-w-[220px] md:max-w-[260px] h-auto rounded-3xl shadow-2xl rotate-6 z-10"
-                priority
-              />
-            </div>
+            <WordRevealSample />
 
           </div>
         </div>

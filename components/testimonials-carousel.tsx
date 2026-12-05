@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import Particles from './particles'
 import Highlighter, { HighlighterItem } from './highlighter'
 
@@ -15,6 +16,15 @@ import CarouselImg05 from '@/public/images/carousel-icon-05.svg'
 import Swiper, { Navigation } from 'swiper'
 import 'swiper/swiper.min.css'
 Swiper.use([Navigation])
+
+const formats = [
+  { title: 'Word Chain', copy: 'Coffee, ___, cake. Find the word that links its neighbours, then submit the completed chain for scoring.', icon: CarouselImg01, href: '/changelog#community-word-games', link: 'Explore word games' },
+  { title: 'Word Reveal', copy: 'A few letters are given. Fill the gaps and put each answer in its place before submitting the board.', icon: CarouselImg02, href: '/#word-reveal', link: 'Try a sample board' },
+  { title: 'Fans Feud', copy: 'Two teams buzz in, guess answers and steal points. A host runs the showdown before the winning team faces a timed finale.', icon: CarouselImg03, href: '/changelog#hosted-games', link: 'Explore hosted games' },
+  { title: 'Code Swap', copy: 'Players enroll, meet their assigned roommates and exchange codes. The first rooms to finish win together.', icon: CarouselImg05, href: '/changelog#cooperative-play', link: 'See how rooms work' },
+  { title: 'Moment', copy: 'Show fans a photo or a video clip, then ask a multiple-choice question about what they saw.', icon: CarouselImg04, href: '/changelog#media-quizzes', link: 'Explore media quizzes' },
+  { title: 'Predictions', copy: 'Invite fans to call the outcome before kickoff. A Daily edition can draw its match from upcoming sports Highlights.', icon: CarouselImg01, href: '/changelog#scheduled-contests', link: 'Explore daily predictions' },
+]
 
 export default function TestimonialsCarousel() {
 
@@ -44,6 +54,7 @@ export default function TestimonialsCarousel() {
       },
     })
     setSwiperInitialized(true)
+    return () => carousel.destroy(true, true)
   }, [])
 
   return (
@@ -54,10 +65,10 @@ export default function TestimonialsCarousel() {
           {/* Section header */}
           <div className="max-w-3xl mx-auto text-center pb-12 md:pb-20">
             <div>
-              <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Built-in mechanics</div>
+              <div className="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Contest formats</div>
             </div>
-            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Every contest format, one API</h2>
-            <p className="text-lg text-slate-400">From prediction polls to creative submissions, the same integration ships any format. Configure the rules; ship the contest.</p>
+            <h2 className="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">What will your fans play?</h2>
+            <p className="text-lg text-slate-400">Give players a puzzle to solve on their own time, or bring a host and two teams together for a live game.</p>
           </div>
 
           {/* Carousel built with Swiper.js [https://swiperjs.com/] */}
@@ -65,107 +76,28 @@ export default function TestimonialsCarousel() {
           <div className="relative before:absolute before:inset-0 before:-translate-x-full before:z-20 before:bg-linear-to-l before:from-transparent before:to-slate-900 before:to-20% after:absolute after:inset-0 after:translate-x-full after:z-20 after:bg-linear-to-r after:from-transparent after:to-slate-900 after:to-20%">
             <div className="stellar-carousel swiper-container group">
               <Highlighter className="swiper-wrapper w-fit" refresh={swiperInitialized}>
-                {/* Carousel items */}
-                <HighlighterItem className="swiper-slide h-auto group/slide">
-                  <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                    {/* Particles animation */}
-                    <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} /> 
-                    {/* Radial gradient */}
-                    <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                      <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
-                    </div>
-                    <div className="flex flex-col p-6 h-full">
-                      <Image className="mb-3" src={CarouselImg01} width={56} height={56} alt="Icon 01" />
-                      <div className="grow">
-                        <div className="font-bold text-lg mb-1">Predictions</div>
-                        <div className="text-slate-400 mb-3">Forecast contests on quantifiable outcomes — match scores, election results, anything with a knowable answer.</div>
+                {formats.map(format => (
+                  <HighlighterItem key={format.title} className="swiper-slide h-auto group/slide">
+                    <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
+                      {/* Particles animation */}
+                      <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />
+                      {/* Radial gradient */}
+                      <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
+                        <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
                       </div>
-                      <div className="text-right">
-                        <a className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href="#">Learn More <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></a>
-                      </div>
-                    </div>
-                  </div>
-                </HighlighterItem>
-                <HighlighterItem className="swiper-slide h-auto group/slide">
-                  <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                    {/* Particles animation */}
-                    <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />                     
-                    {/* Radial gradient */}
-                    <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                      <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
-                    </div>
-                    <div className="flex flex-col p-6 h-full">
-                      <Image className="mb-3" src={CarouselImg02} width={56} height={56} alt="Icon 01" />
-                      <div className="grow">
-                        <div className="font-bold text-lg mb-1">Multiple choice</div>
-                        <div className="text-slate-400 mb-3">Quiz-style contests with timed rounds, auto-scored, with instant feedback for fans.</div>
-                      </div>
-                      <div className="text-right">
-                        <a className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href="#">Learn More <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></a>
+                      <div className="flex flex-col p-6 h-full">
+                        <Image className="mb-3" src={format.icon} width={56} height={56} alt="" />
+                        <div className="grow">
+                          <h3 className="font-bold text-lg mb-1">{format.title}</h3>
+                          <div className="text-slate-400 mb-3">{format.copy}</div>
+                        </div>
+                        <div className="text-right">
+                          <Link className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href={format.href}>{format.link} <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></Link>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </HighlighterItem>
-                <HighlighterItem className="swiper-slide h-auto group/slide">
-                  <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                    {/* Particles animation */}
-                    <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />                     
-                    {/* Radial gradient */}
-                    <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                      <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
-                    </div>
-                    <div className="flex flex-col p-6 h-full">
-                      <Image className="mb-3" src={CarouselImg03} width={56} height={56} alt="Icon 01" />
-                      <div className="grow">
-                        <div className="font-bold text-lg mb-1">Creative submissions</div>
-                        <div className="text-slate-400 mb-3">Photo, video, dance, art. Judged by invited or randomly-selected jurors; categorised by genre.</div>
-                      </div>
-                      <div className="text-right">
-                        <a className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href="#">Learn More <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></a>
-                      </div>
-                    </div>
-                  </div>
-                </HighlighterItem>
-                <HighlighterItem className="swiper-slide h-auto group/slide">
-                  <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                    {/* Particles animation */}
-                    <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />                     
-                    {/* Radial gradient */}
-                    <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                      <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
-                    </div>
-                    <div className="flex flex-col p-6 h-full">
-                      <Image className="mb-3" src={CarouselImg04} width={56} height={56} alt="Icon 01" />
-                      <div className="grow">
-                        <div className="font-bold text-lg mb-1">Tournaments</div>
-                        <div className="text-slate-400 mb-3">Stack contests into seasons with seeding, advancement rules, and finale rounds.</div>
-                      </div>
-                      <div className="text-right">
-                        <a className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href="#">Learn More <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></a>
-                      </div>
-                    </div>
-                  </div>
-                </HighlighterItem>
-                <HighlighterItem className="swiper-slide h-auto group/slide">
-                  <div className="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                    {/* Particles animation */}
-                    <Particles className="absolute inset-0 -z-10 opacity-0 group-[.swiper-slide-active]/slide:opacity-100 group-hover/slide:opacity-100 transition-opacity duration-500 ease-in-out" quantity={3} refresh={swiperInitialized} />                     
-                    {/* Radial gradient */}
-                    <div className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                      <div className="absolute inset-0 translate-z-0 rounded-full bg-slate-800 group-[.swiper-slide-active]/slide:bg-purple-500 transition-colors duration-500 ease-in-out blur-[60px]" />
-                    </div>
-                    <div className="flex flex-col p-6 h-full">
-                      <Image className="mb-3" src={CarouselImg05} width={56} height={56} alt="Icon 05" />
-                      <div className="grow">
-                        <div className="font-bold text-lg mb-1">Channel-scoped</div>
-                        <div className="text-slate-400 mb-3">Public, restricted, or private audience containers. Every contest lives inside a channel.</div>
-                      </div>
-                      <div className="text-right">
-                        <a className="text-sm font-medium text-slate-300 hover:text-white inline-flex items-center transition duration-150 ease-in-out group" href="#">Learn More <span className="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></a>
-                      </div>
-                    </div>
-                  </div>
-                </HighlighterItem>
+                  </HighlighterItem>
+                ))}
               </Highlighter>
             </div>
           </div>
