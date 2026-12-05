@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Particles from './particles'
 import WordRotator from './word-rotator'
 import Illustration from '@/public/images/glow-bottom.svg'
+import FansContestLogo from '@/public/images/logo.png'
 
 export default function Hero() {
   return (
@@ -24,14 +25,16 @@ export default function Hero() {
           <div className="max-w-3xl mx-auto text-center">
             <div className="mb-10" data-aos="fade-down">
               <div className="inline-flex relative before:absolute before:inset-0 before:bg-purple-500 before:blur-2xl before:opacity-40 before:rounded-full">
-                <a className="relative inline-flex items-center gap-3 pl-4 pr-6 py-2.5 rounded-full text-base font-medium text-slate-100 hover:text-white transition duration-150 ease-in-out group border border-transparent shadow-xl shadow-purple-500/30 [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,linear-gradient(var(--color-purple-400),var(--color-purple-300)_50%,var(--color-purple-500)_100%)_border-box]" href="#ai">
-                  <span>Explore AI game tools</span>
-                  <span className="tracking-normal text-purple-300 group-hover:translate-x-1 transition-transform duration-150 ease-in-out">→</span>
+                <a className="relative inline-flex items-center gap-3 pl-4 pr-6 py-2.5 rounded-full text-base font-medium text-slate-100 hover:text-white transition duration-150 ease-in-out group border border-transparent shadow-xl shadow-purple-500/30 [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,linear-gradient(var(--color-purple-400),var(--color-purple-300)_50%,var(--color-purple-500)_100%)_border-box]" href="https://fanscontest.com" target="_blank" rel="noopener noreferrer">
+                  <Image src={FansContestLogo} width={32} height={32} alt="" className="rounded-lg" />
+                  <span>Now powering Fans Contest</span>
+                  <span aria-hidden="true" className="tracking-normal text-purple-300 group-hover:translate-x-1 transition-transform duration-150 ease-in-out">↗</span>
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </div>
             </div>
             <h1 className="h1 pb-8" data-aos="fade-down">
-              <span className="block -mb-[0.15em] pb-[0.15em] text-balance bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60">Daily contests and live game shows</span>
+              <span className="block text-balance leading-[1.16] text-slate-200">Social contests and live game shows</span>
               <span className="block text-[clamp(1.75rem,8vw,3.75rem)]">
                 <WordRotator
                   words={['in your app', 'in your shop', 'at your event', 'in your community']}
