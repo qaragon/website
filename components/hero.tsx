@@ -31,7 +31,7 @@ export default function Hero() {
               </div>
             </div>
             <h1 className="h1 pb-8" data-aos="fade-down">
-              <span className="block text-balance bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60">Daily contests and live game shows</span>
+              <span className="block -mb-[0.15em] pb-[0.15em] text-balance bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60">Daily contests and live game shows</span>
               <span className="block text-[clamp(1.75rem,8vw,3.75rem)]">
                 <WordRotator
                   words={['in your app', 'in your shop', 'at your event', 'in your community']}

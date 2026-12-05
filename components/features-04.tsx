@@ -16,7 +16,7 @@ export default function Features04() {
           </svg>
         </div>
 
-        <div className="pt-16 pb-12 md:pt-32 md:pb-20">
+        <div className="pb-12 md:pb-20">
 
           {/* Section header */}
           <div className="max-w-3xl pb-12 md:pb-20">
